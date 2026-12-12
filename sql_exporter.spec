@@ -3,7 +3,7 @@
 %global group prometheus
 
 Name:    sql_exporter
-Version: 0.24.14
+Version: 0.25.0
 Release: 1%{?dist}
 Summary: Prometheus exporter for SQL database metrics
 License: MIT
@@ -54,6 +54,14 @@ exit 0
 %{_unitdir}/%{name}.service
 
 %changelog
+* Sat Dec 12 2026 Ivan Garcia <igarcia@cloudox.org> - 0.25.0-1
+- Update to 0.25.0
+- [CHANGE] linux/armv7 is no longer supported.
+- [CHANGE] The lib/pq driver is removed from the default driver bundle; jackc/pgx/v5/stdlib is now the default PostgreSQL driver. The postgres:// and postgresql:// URL schemes work as before.
+- [CHANGE] Snowflake, Vertica and OracleDB drivers are removed from the default driver bundle and released binaries; they are only in the "-extra" container image.
+- [FEATURE] Add AWS IAM authentication. #1176
+- Built with Go 1.26.11
+- Dependency updates: MSSQL 1.12.0, MySQL 1.11.0, Vertica 1.4.0, prometheus/exporter-toolkit 0.21.0, k8s.io/client-go 0.37.3, dburl 0.43.0
 * Sat Nov 28 2026 Ivan Garcia <igarcia@cloudox.org> - 0.24.14-1
 - Update to 0.24.14
 - Publish RPMs as GitHub release assets instead of copying them over SSH
